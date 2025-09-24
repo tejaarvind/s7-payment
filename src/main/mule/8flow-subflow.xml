@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="6fb13a80-e156-4f99-ae3b-0658f96fe8be" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="8flow-subflowFlow" doc:id="e160f4b0-4303-40bf-ab14-1c5634a94b6f" >
+		<http:listener doc:name="Listener" doc:id="a8bfdc07-7540-46b6-999f-24e7247a4d8e" config-ref="HTTP_Listener_config" path="/flow"/>
+		<logger level="INFO" doc:name="Logger" doc:id="7712f00f-d128-4383-9de7-231b597d8197" message="#[payload]"/>
+		<logger level="INFO" doc:name="Logger" doc:id="6c96a593-0326-4079-b839-7bf0d3e7e689" message='"2nd logger"'/>
+		<logger level="INFO" doc:name="Logger" doc:id="9a4e94d5-2773-45f0-b408-c89f37252f7c" message='"3rd logger"'/>
+		<logger level="INFO" doc:name="Logger" doc:id="9f99a258-8c73-43ca-a3bf-76fcbcefaef0" message='"4th logger"'/>
+		<flow-ref doc:name="Flow Reference" doc:id="92b0b066-2263-49d6-87a4-e52e65036890" name="8flow-subflowSub_Flow"/>
+	</flow>
+	<sub-flow name="8flow-subflowSub_Flow" doc:id="4902a433-112f-4092-85df-400f4a3bf774" >
+		<logger level="INFO" doc:name="Logger" doc:id="a0040af5-f010-4fec-822d-6d82b13f689f" message='"5th logger'/>
+		<flow-ref doc:name="Flow Reference" doc:id="2cf2c4f3-5a08-4496-a9dc-eac75291d02b" name="private-flow"/>
+	</sub-flow>
+</mule>

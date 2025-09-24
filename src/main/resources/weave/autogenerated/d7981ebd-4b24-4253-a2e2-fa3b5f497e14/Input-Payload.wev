@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_d7981ebd_4b24_4253_a2e2_fa3b5f497e14_Input_Payload = Any
+
